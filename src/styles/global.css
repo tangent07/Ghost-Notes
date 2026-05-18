@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  CRITICAL for the "invisible overlay" effect:
+  The window itself is transparent (configured in tauri.conf.json with
+  "transparent": true). The HTML/body must therefore have NO background,
+  so the desktop wallpaper shows through everywhere except where a
+  glass card is actually drawn.
+*/
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  /* Default: clicks pass THROUGH the empty overlay to the desktop below.
+     Individual note cards re-enable pointer events on themselves. */
+  user-select: none;
+}
+
+#root {
+  position: relative;
+}
+
+/* Disable the native browser context menu globally; Ghost Notes uses
+   right-click for its own Preview/Edit state machine. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Thin custom scrollbars inside note cards. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
